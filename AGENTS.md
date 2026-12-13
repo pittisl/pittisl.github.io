@@ -63,13 +63,18 @@ HUGO_ENV=production HUGO_ENVIRONMENT=production \
 ## Deployment
 
 `.github/workflows/hugo.yaml` builds and deploys on every push to `main` (plus manual dispatch).
-There are no PR previews; anything merged to `main` goes live in about two minutes. Check with
-`gh run list`. The workflow downloads the Hugo `.deb` from the gohugoio release and verifies
+Pull requests run only the build job, as a check; there are no PR previews. Anything merged to
+`main` goes live in about two minutes. Check with `gh run list`. The build runs Hugo with
+`--panicOnWarning`, so a `WARN` line fails it and nothing is deployed. Checkout is shallow
+(`enableGitInfo` is off, so no history is needed) and keeps no credentials; each job declares its
+own `permissions`. The workflow downloads the Hugo `.deb` from the gohugoio release and verifies
 `HUGO_DEB_SHA256` (from the release's `hugo_<version>_checksums.txt`); update both together.
 Both jobs run on `ubuntu-26.04`, named explicitly rather than `ubuntu-latest`. To try another
 image first, run the build steps in its container (e.g. `docker run ubuntu:26.04`) and compare the
 output with a local build.
-Actions are pinned to commit SHAs with the tag in a trailing comment.
+Actions are pinned to commit SHAs with the tag in a trailing comment; update them by hand.
+`actionlint` 1.7.12 reports `ubuntu-26.04` as an unknown runner label; its built-in label list
+is older than the image, and the label works.
 
 ## Repository map
 
