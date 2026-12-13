@@ -19,7 +19,7 @@ organizations:
     url: ''
 
 # Short bio (displayed in user profile at end of posts)
-bio: PhD student in Electrical and Computer Engineering
+bio: Ph.D. in Electrical and Computer Engineering
 
 interests:
   - Artificial Intelligence
@@ -67,7 +67,7 @@ highlight_name: false
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
 user_groups:
-  - Grad Students
+  - Past Students
 ---
 
 <!--
